@@ -20,12 +20,12 @@ jobs:
           gradle-version: "8.9"
 
       - name: Extract project
-        run: unzip -q MePicFree_cloud_build.zip -d source
+        run: unzip -q MePicFree_cloud_build_fix_jvm.zip -d source
 
       - name: Build APK
-        run: gradle -p source/MePicFree :app:assembleDebug
+        run: gradle -p source/MePicFreeFix :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: MePicFree-APK
-          path: source/MePicFree/app/build/outputs/apk/debug/app-debug.apk
+          path: source/MePicFreeFix/app/build/outputs/apk/debug/app-debug.apk
